@@ -1,0 +1,129 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "nitin-trading-pack",
+  "owner": {
+    "name": "NiTiN"
+  },
+  "description": "Top trading and crypto skills and MCP servers from GitHub repos with 10,000+ stars, pulled straight from the original repos.",
+  "plugins": [
+    {
+      "name": "vibe-trading",
+      "description": "HKUDS/Vibe-Trading (39k stars): 90+ finance skills (crypto derivatives, perp funding/basis, liquidation heatmap, on-chain, backtesting, risk) plus its MCP server.",
+      "source": {
+        "source": "github",
+        "repo": "HKUDS/Vibe-Trading"
+      },
+      "strict": false,
+      "skills": [
+        "./agent/src/skills/"
+      ],
+      "mcpServers": {
+        "vibe-trading": {
+          "command": "uvx",
+          "args": [
+            "--python",
+            "3.12",
+            "--from",
+            "vibe-trading-ai",
+            "vibe-trading-mcp"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ccxt-crypto",
+      "description": "ccxt/ccxt (45k stars): CCXT skills for 100+ exchanges (CLI, Python, TypeScript, MCP) plus the official Binance skills (Spot/Futures CLI, trading signals, token info and audit, market rank).",
+      "source": {
+        "source": "github",
+        "repo": "ccxt/ccxt"
+      },
+      "strict": false,
+      "skills": [
+        "./.claude/skills/ccxt-mcp",
+        "./.claude/skills/ccxt-python",
+        "./.claude/skills/ccxt-cli",
+        "./.claude/skills/ccxt-typescript",
+        "./.agents/skills/binance",
+        "./.agents/skills/trading-signal",
+        "./.agents/skills/crypto-market-rank",
+        "./.agents/skills/query-token-info",
+        "./.agents/skills/query-token-audit",
+        "./.agents/skills/query-address-info"
+      ]
+    },
+    {
+      "name": "openbb",
+      "description": "OpenBB (76k stars): official OpenBB MCP server set to Deribit crypto options/futures, FRED macro, CFTC positioning and news (118 tools), plus its 5 skills.",
+      "source": {
+        "source": "github",
+        "repo": "openbq-org/OpenBB"
+      },
+      "strict": false,
+      "skills": [
+        "./openbb_platform/extensions/mcp_server/openbb_mcp_server/skills/"
+      ],
+      "mcpServers": {
+        "openbb": {
+          "command": "uvx",
+          "args": [
+            "--python",
+            "3.12",
+            "--from",
+            "openbb-mcp-server",
+            "--with",
+            "openbb",
+            "openbb-mcp",
+            "--transport",
+            "stdio",
+            "--allowed-categories",
+            "deribit,fred,cftc,news"
+          ]
+        }
+      }
+    },
+    {
+      "name": "tradingagents",
+      "description": "TauricResearch/TradingAgents (124k stars): 16 analyst skills (market brief, technical analysis, risk assessment, scenario analysis, portfolio review, full analysis).",
+      "source": {
+        "source": "github",
+        "repo": "TauricResearch/TradingAgents"
+      },
+      "strict": false,
+      "skills": [
+        "./specs/skills/"
+      ]
+    },
+    {
+      "name": "ai-trader",
+      "description": "HKUDS/AI-Trader (23k stars): 6 skills for market intel, copy-trading signals, Polymarket and trade sync on the AI-Trader platform.",
+      "source": {
+        "source": "github",
+        "repo": "HKUDS/AI-Trader"
+      },
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "day-trader-skill",
+      "description": "Jakeschincariol/day-trader-skill (10.8k stars): 11 day-trading skills (scanner, news, entry/exit timing, risk and budget manager, paper-first broker, alerts).",
+      "source": {
+        "source": "github",
+        "repo": "Jakeschincariol/day-trader-skill"
+      }
+    },
+    {
+      "name": "daily-stock-analysis",
+      "description": "ZhuLinsen/daily_stock_analysis (75k stars): stock_analyzer skill for multi-market stock analysis (needs a DSA install to run).",
+      "source": {
+        "source": "github",
+        "repo": "ZhuLinsen/daily_stock_analysis"
+      },
+      "strict": false,
+      "skills": [
+        "./plugin/skills/"
+      ]
+    }
+  ]
+}
