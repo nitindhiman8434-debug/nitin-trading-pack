@@ -32,23 +32,11 @@
     },
     {
       "name": "ccxt-crypto",
-      "description": "ccxt/ccxt (45k stars): CCXT skills for 100+ exchanges (CLI, Python, TypeScript, MCP) plus the official Binance skills (Spot/Futures CLI, trading signals, token info and audit, market rank).",
-      "source": {
-        "source": "github",
-        "repo": "ccxt/ccxt"
-      },
+      "description": "ccxt/ccxt (45k stars, MIT): CCXT skills for 100+ exchanges (CLI, Python, TypeScript, MCP) plus the official Binance skills (Spot/Futures CLI, trading signals, token info and audit, market rank). Copied from the original repo.",
+      "source": "./plugins/ccxt-crypto",
       "strict": false,
       "skills": [
-        "./.claude/skills/ccxt-mcp",
-        "./.claude/skills/ccxt-python",
-        "./.claude/skills/ccxt-cli",
-        "./.claude/skills/ccxt-typescript",
-        "./.agents/skills/binance",
-        "./.agents/skills/trading-signal",
-        "./.agents/skills/crypto-market-rank",
-        "./.agents/skills/query-token-info",
-        "./.agents/skills/query-token-audit",
-        "./.agents/skills/query-address-info"
+        "./skills/"
       ]
     },
     {
@@ -116,13 +104,10 @@
     {
       "name": "daily-stock-analysis",
       "description": "ZhuLinsen/daily_stock_analysis (75k stars): stock_analyzer skill for multi-market stock analysis (needs a DSA install to run).",
-      "source": {
-        "source": "github",
-        "repo": "ZhuLinsen/daily_stock_analysis"
-      },
+      "source": "./plugins/daily-stock-analysis",
       "strict": false,
       "skills": [
-        "./plugin/skills/"
+        "./skills/"
       ]
     }
   ]
